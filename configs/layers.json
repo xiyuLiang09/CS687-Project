@@ -1,0 +1,48 @@
+{
+  "layers": {
+    "Ftask28": [
+      7,
+      14,
+      21,
+      28
+    ],
+    "Fdeep27": [
+      22,
+      24,
+      26,
+      27
+    ],
+    "Fearly_middle": [
+      8,
+      10,
+      12,
+      14
+    ],
+    "Flate_middle": [
+      15,
+      17,
+      19,
+      21
+    ]
+  },
+  "controls": [
+    "Dense",
+    "P0",
+    "P0_R0",
+    "P0_RFshallow",
+    "P0_RFtask",
+    "P0_RFdeep"
+  ],
+  "fixed_lambda": 0.01,
+  "primary_pairs_28_minus_27": [
+    [
+      "P0_RFtask28",
+      "P0_RFtask"
+    ],
+    [
+      "P0_RFdeep",
+      "P0_RFdeep27"
+    ]
+  ],
+  "calibration_policy": "fresh_joint_17_no_archived_fisher"
+}

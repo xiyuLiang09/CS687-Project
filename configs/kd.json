@@ -1,0 +1,37 @@
+{
+  "experiment": "output_kd_recovery",
+  "seed": 42,
+  "data_arm": "Wiki",
+  "recovery_steps": 400,
+  "pilot_steps": 50,
+  "beta_grid": [
+    0,
+    0.1,
+    0.25,
+    0.5
+  ],
+  "temperature": 2.0,
+  "kd_chunk_tokens": 128,
+  "groups": [
+    "Wiki_R0_KD_s42",
+    "Wiki_RKL_KD_s42",
+    "Wiki_RMMD_KD_s42",
+    "Wiki_RFlm_KD_s42"
+  ],
+  "penalties": [
+    "0",
+    "KL",
+    "MMD",
+    "Flm"
+  ],
+  "beta_selection": "minimum final balanced validation CE among positive-beta R0 pilots; smaller beta on exact tie; zero-beta diagnostic only",
+  "validation_domains": [
+    "wiki",
+    "qa",
+    "summary",
+    "instruction"
+  ],
+  "disk_min_free_gib": 8,
+  "gpu_min_free_gib_before_training": 16,
+  "teacher_execution": "shared_BF16_final_hidden_cache_exact_frozen_head"
+}

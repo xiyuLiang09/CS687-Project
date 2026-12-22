@@ -1,0 +1,89 @@
+{
+  "experiment": "mixed_ce_recovery",
+  "model": "Llama-3.2-3B-Instruct",
+  "fixed_parent": "P0",
+  "training_seeds": [
+    42
+  ],
+  "data_seed": 42,
+  "data_arms": [
+    "Wiki",
+    "Mixed"
+  ],
+  "penalties": [
+    "0",
+    "KL",
+    "MMD",
+    "Flm"
+  ],
+  "mixture": {
+    "wiki": 0.4,
+    "qa": 0.2,
+    "summary": 0.2,
+    "instruction": 0.2
+  },
+  "recovery_steps": 400,
+  "pilot_steps": 50,
+  "lambda_grid": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "pilot_seed": 42,
+  "shared_lambda_selection": "minimum mean across Wiki/Mixed pilot CE on same balanced 128-block validation; smaller lambda on tie",
+  "validation_per_domain": 32,
+  "train_blocks_per_arm": 800,
+  "pool_blocks_per_arm": 1024,
+  "sequence_length": 512,
+  "effective_batch": 2,
+  "ce_mask": "all 511 next-token targets; no padding",
+  "output_distillation": false,
+  "reference_layers_1indexed": [
+    7,
+    14,
+    21,
+    27
+  ],
+  "reference_positions": 32,
+  "fisher_weights": "reuse frozen WikiText LM Fisher from old Fisher run",
+  "scale": "one value per penalty anchored to first frozen Wiki training block at P0, shared across data and seeds",
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0,
+    "targets": [
+      "q_proj",
+      "v_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0002,
+    "weight_decay": 0,
+    "clip_grad_norm": 1,
+    "warmup_steps": 20,
+    "schedule": "cosine over actual run length, same as preceding protocol"
+  },
+  "dolly_revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+  "dolly_url": "https://huggingface.co/datasets/databricks/databricks-dolly-15k/resolve/bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a/databricks-dolly-15k.jsonl",
+  "groups": [
+    "Wiki_R0_s42",
+    "Mixed_R0_s42",
+    "Wiki_RKL_s42",
+    "Mixed_RKL_s42",
+    "Wiki_RMMD_s42",
+    "Mixed_RMMD_s42",
+    "Wiki_RFlm_s42",
+    "Mixed_RFlm_s42"
+  ],
+  "decontamination": {
+    "exact_token_window": 32,
+    "normalized_word_window": 13,
+    "near_duplicate_5gram_containment": 0.5,
+    "grouped_split": true,
+    "test_scores_used_for_tuning": false
+  }
+}

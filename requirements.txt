@@ -1,0 +1,20 @@
+# Install the matching CUDA build of PyTorch first (README).
+torch==2.10.0
+transformers==4.45.2
+tokenizers==0.20.3
+huggingface-hub==0.36.0
+safetensors==0.6.2
+accelerate==1.1.1
+peft==0.13.2
+sentencepiece==0.2.1
+numpy==2.3.5
+pyarrow==18.1.0
+scipy==1.16.3
+rouge-score==0.1.2
+nltk==3.9.2
+langdetect==1.0.9
+absl-py==2.3.1
+immutabledict==4.2.2
+click==8.1.8
+scikit-learn==1.7.2
+matplotlib==3.10.7
