@@ -1,6 +1,6 @@
-# Pruning and recovery in language models
+# CS687 Project - Distribution Shift and Recovery in Structurally Pruned Language Models
 
-This repository covers the experiments run on our RTX 5090. The main study uses Llama 3.2 3B Instruct. Another Qwen pilot uses Qwen2.5-1.5B **base** and is separate from our Qwen recovery study (in another branch).
+This repository contains the experiments run on our RTX 5090. The main study uses Llama 3.2 3B Instruct. Another Qwen pilot uses Qwen2.5-1.5B **base** and is separate from our Qwen recovery study (in another branch).
 
 ## Setup
 
@@ -25,7 +25,7 @@ Obtain the original unquantized weights under the model license. We used the [Mo
 
 The first run downloads benchmark data, the IFEval scorer and NLTK resources. Dataset locations and hashes are in `configs/assets.json` and `experiments/taylor/prepare.py`. Use a fresh work directory on a volume with room for model checkpoints, activations and optimizer states. Keep it unchanged between dependent stages. Do not run Python with `-O`, which disables validation checks.
 
-## Main study
+## Main study - Shift Penalty
 
 ```bash
 python run.py main --plan
@@ -54,9 +54,9 @@ The first command only lists stages. The second runs the following five stages i
 - `layouts.csv`, `blocks.csv`, `positions.csv` and `ranks.csv` separate layer averages from last-token measurements.
 - `paired.csv` uses 20,000 paired resamples and the original comparison families. Treat overlapping-window PPL as descriptive. The intervals quantify example variation for one seed.
 
-## Earlier experiments
+## Pruning and Layer-Wise Intervention Studies
 
-These commands run separately from `main` and use seed 687. Their prompt sets and PPL windows differ from the main study.
+These commands run separately from `main` and use seed 687. Their prompt sets and PPL windows differ from the main study above.
 
 | Command | Requires | Purpose and output under the work directory |
 |---|---|---|
